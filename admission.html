@@ -1,0 +1,124 @@
+<style>
+  .admission-form {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 25px;
+    background: #f7f9fc;
+    border-radius: 8px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .admission-form h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #004aad;
+  }
+  .admission-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+  }
+  .admission-form input[type="text"],
+  .admission-form input[type="email"],
+  .admission-form input[type="tel"],
+  .admission-form select,
+  .admission-form textarea,
+  .admission-form input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    box-sizing: border-box;
+  }
+  .admission-form textarea {
+    resize: vertical;
+  }
+  .admission-form input[type="checkbox"] {
+    margin-right: 8px;
+  }
+  .admission-form .form-group {
+    margin-bottom: 15px;
+  }
+  .admission-form button {
+    background-color: #004aad;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+  .admission-form button:hover {
+    background-color: #003080;
+  }
+  .required-star {
+    color: red;
+    margin-left: 3px;
+  }
+</style>
+
+<form class="admission-form" action="#" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+  <h2>Monirampur Model Polytechnic Institute<br>ভর্তি আবেদন ফর্ম</h2>
+
+  <label for="fullname">পূর্ণ নাম <span class="required-star">*</span></label>
+  <input type="text" id="fullname" name="fullname" required placeholder="আপনার পূর্ণ নাম লিখুন">
+
+  <label for="fathername">পিতার নাম <span class="required-star">*</span></label>
+  <input type="text" id="fathername" name="fathername" required placeholder="আপনার পিতার নাম লিখুন">
+
+  <label for="mothername">মায়ের নাম</label>
+  <input type="text" id="mothername" name="mothername" placeholder="আপনার মায়ের নাম লিখুন">
+
+  <label for="mobile">মোবাইল নম্বর <span class="required-star">*</span></label>
+  <input type="tel" id="mobile" name="mobile" required placeholder="০১XXXXXXXXX" pattern="[0-9]{11}">
+
+  <label for="email">ইমেইল</label>
+  <input type="email" id="email" name="email" placeholder="example@email.com">
+
+  <label for="department">বিভাগ পছন্দ <span class="required-star">*</span></label>
+  <select id="department" name="department" required>
+    <option value="">-- বিভাগ নির্বাচন করুন --</option>
+    <option value="Civil Engineering">সিভিল ইঞ্জিনিয়ারিং</option>
+    <option value="Electrical Engineering">ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং</option>
+    <option value="Computer Engineering">কম্পিউটার ইঞ্জিনিয়ারিং</option>
+    <option value="Mechanical Engineering">মেকানিক্যাল ইঞ্জিনিয়ারিং</option>
+  </select>
+
+  <label for="photo">ছবি আপলোড (jpg/png, সর্বোচ্চ ২ মেগাবাইট)</label>
+  <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png">
+
+  <label for="qualification">শিক্ষাগত যোগ্যতা</label>
+  <textarea id="qualification" name="qualification" rows="3" placeholder="আপনার পূর্ব শিক্ষার সংক্ষিপ্ত বিবরণ"></textarea>
+
+  <label for="address">ঠিকানা</label>
+  <textarea id="address" name="address" rows="2" placeholder="আপনার বর্তমান ঠিকানা"></textarea>
+
+  <div class="form-group">
+    <input type="checkbox" id="terms" name="terms" required>
+    <label for="terms">আমি শর্তাবলী পড়েছি এবং সম্মত</label> <span class="required-star">*</span>
+  </div>
+
+  <button type="submit">আবেদন করুন</button>
+</form>
+
+<script>
+  function validateForm() {
+    const mobile = document.getElementById('mobile').value;
+    const mobilePattern = /^[0-9]{11}$/;
+    if (!mobilePattern.test(mobile)) {
+      alert('সঠিক ১১ অংকের মোবাইল নম্বর লিখুন।');
+      return false;
+    }
+    const terms = document.getElementById('terms').checked;
+    if (!terms) {
+      alert('দয়া করে শর্তাবলীতে সম্মত হোন।');
+      return false;
+    }
+    return true;
+  }
+</script>
